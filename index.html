@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stellar Trampos – Cartões de crédito</title>
+<meta name="description" content="Cartões digitais e pagamento por Pix na Stellar Trampos.">
+<style>
+:root{color-scheme:dark;--bg:#08090c;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--tx:#f3f4f6;--mut:#9ca3af;--red:#ff4d5a;--red2:#ff8585}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:75px;-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:var(--bg);color:var(--tx);font-family:Inter,Montserrat,system-ui,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(rgba(5,5,7,.78),rgba(5,5,7,.88)),url("stellar_trampos_background.webp") center/cover no-repeat}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(700px 360px at 50% -10%,rgba(239,68,68,.12),transparent 70%),radial-gradient(600px 320px at 100% 70%,rgba(248,113,113,.05),transparent 72%)}
+a{color:inherit;text-decoration:none}button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.w{width:min(1320px,100%);margin:auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(8,9,12,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+nav .w{height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;letter-spacing:.12em;white-space:nowrap}.logo svg{width:29px;height:29px}
+.links{display:flex;gap:22px;font-size:13px;color:var(--mut)}.links a:hover{color:var(--tx)}
+.nr{display:flex;align-items:center;gap:8px}.btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--red2),#dc2626);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:750;font-size:14px;cursor:pointer;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--tx)}
+.mb{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--tx);font-size:20px}
+.hero{text-align:center;padding:76px 0 20px}.tag{display:inline-block;margin-bottom:18px;padding:6px 13px;border:1px solid rgba(255,133,133,.24);border-radius:30px;color:var(--red2);font-size:10px;letter-spacing:.18em}
+h1{max-width:820px;margin:auto;font-size:clamp(32px,5.4vw,56px);line-height:1.1;font-weight:850;letter-spacing:-.045em}h1 span,h2 span{background:linear-gradient(120deg,var(--red2),#ffb4b4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:580px;margin:18px auto 26px;color:var(--mut);font-size:16px}
+section{padding:54px 0}.sh{text-align:center;max-width:650px;margin:0 auto 32px}.sh small{font-size:10px;letter-spacing:.24em;color:var(--red2)}h2{font-size:clamp(25px,4vw,36px);font-weight:850;letter-spacing:-.035em;margin:8px 0}.sh p{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:18px}
+.gc{display:flex;flex-direction:column;gap:14px;padding:18px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.025);transition:transform .2s,border-color .2s}.gc:hover{transform:translateY(-3px);border-color:rgba(255,77,90,.32)}
+.art{height:195px;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;color:white;border:1px solid #ffffff2a;box-shadow:inset 0 1px 0 #ffffff20}
+.art:after{content:"";position:absolute;right:22px;top:50px;width:40px;height:29px;border-radius:6px;background:linear-gradient(135deg,#f5e7b2,#b7a16b);border:1px solid #ffffff70}
+.art small{font-size:10px;letter-spacing:.12em;opacity:.9}.art b{font-size:27px;letter-spacing:-.025em}.art em{font-style:normal;font-size:30px;font-weight:850;align-self:flex-end;z-index:1}
+.gc p{font-size:13px;color:var(--mut)}.buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}.pr{font-size:23px;font-weight:850}.pr small{display:block;font-size:11px;color:var(--mut);font-weight:500}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{padding:21px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.card h3{font-size:15px;margin-bottom:6px}.card p{font-size:13px;color:var(--mut)}
+details{padding:16px 19px;border:1px solid var(--line);border-radius:13px;background:var(--card);margin-bottom:10px}summary{cursor:pointer;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:12px}summary:after{content:"+";color:var(--red2);font-size:20px;line-height:1}details[open] summary:after{content:"−"}details p{font-size:13px;color:var(--mut);margin-top:10px}
+.terms{display:grid;gap:10px;font-size:13px;color:var(--mut)}.terms b{color:var(--tx)}
+footer{position:relative;text-align:center;padding:35px 18px 45px;margin-top:25px;border-top:1px solid var(--line);font-size:12px;color:#8b91a1}
+.pm{position:fixed;inset:0;z-index:100;background:#04050acc;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}.pm.on{display:flex}.pm-b{position:relative;width:min(410px,100%);max-height:94dvh;overflow:auto;padding:27px 23px;border:1px solid var(--line);border-radius:23px;background:#0d1020;text-align:center;box-shadow:0 30px 90px #0009}
+.pm-x{position:absolute;right:12px;top:8px;width:38px;height:38px;border:0;background:none;color:var(--mut);font-size:20px;cursor:pointer}.pm-b>small{font-size:10px;letter-spacing:.2em;color:var(--red2)}.pm-b h3{font-size:18px;margin:6px 0}.pm-v{font-size:31px;font-weight:850;color:var(--red2);margin-bottom:12px}
+#qr{display:inline-block;max-width:100%;padding:10px;background:white;border-radius:13px;line-height:0}#qr img,#qr canvas{max-width:100%;height:auto!important}
+.pm-s,.pm-n{font-size:12px;color:var(--mut);margin:12px 0}.pm-k{font-size:11px;color:var(--mut);margin:12px 0}.pm-k b{display:block;color:var(--tx);font-size:12px;word-break:break-word;margin-top:3px}.pm-b .btn{width:100%;margin-top:9px;min-height:46px}
+.pm-w{margin:13px 0;padding:13px;text-align:left;border:1px solid #ffbe5a55;border-radius:12px;background:#ffbe5a0d;font-size:12px;color:var(--mut)}.pm-w b{color:#ffd28a}
+.pm-o{padding:0;list-style:none;text-align:left;display:grid;gap:13px;counter-reset:step}.pm-o li{counter-increment:step;padding-left:35px;position:relative;font-size:12px;color:var(--mut)}.pm-o li:before{content:counter(step);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--red2),#dc2626);color:white;font-weight:800}.pm-o li b{display:block;color:var(--tx)}
+.entry-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:#040407d9;backdrop-filter:blur(16px)}.entry-gate[hidden]{display:none}.entry-box{width:min(430px,100%);padding:28px;border:1px solid #ff4d5a48;border-radius:22px;background:linear-gradient(145deg,#140c0ff5,#090a0ef5);box-shadow:0 24px 90px #0009}.entry-brand{font-size:10px;letter-spacing:.22em;color:var(--red2);font-weight:850}.entry-box h2{font-size:27px;line-height:1.2;margin:10px 0}.entry-box>p{font-size:13px;color:var(--mut);margin-bottom:18px}.entry-form{display:grid;gap:13px}.entry-form label{display:grid;gap:6px;font-size:12px;font-weight:650}.entry-form input{width:100%;min-height:47px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#101116;color:white;outline:none}.entry-form input:focus{border-color:var(--red)}.entry-form .btn{width:100%;min-height:48px}.entry-note{font-size:10px!important;line-height:1.5;margin:12px 0 0!important}.entry-error{font-size:12px;color:var(--red2);min-height:15px}
+#water-layer{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}.water-ripple{position:absolute;width:18px;height:18px;border:1px solid #ff5f5fc7;border-radius:50%;transform:translate(-50%,-50%) scale(.25);opacity:0;animation:ripple .8s ease-out forwards}.water-ripple:before,.water-ripple:after{content:"";position:absolute;inset:4px;border:1px solid #ff6e7877;border-radius:50%}.water-ripple:after{inset:-5px;border-color:#ff5f5f4d}@keyframes ripple{0%{opacity:.7;transform:translate(-50%,-50%) scale(.25)}100%{opacity:0;transform:translate(-50%,-50%) scale(4.8)}}
+@media(max-width:820px){.w{padding-left:18px;padding-right:18px}.links{display:none;position:absolute;top:100%;left:0;right:0;padding:8px 20px 14px;background:#08090cf7;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}.links.on{display:flex}.links a{padding:13px 0;border-bottom:1px solid var(--line);color:var(--tx)}.links a:last-child{border:0}.mb{display:block}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.w{padding-left:16px;padding-right:16px}nav .w{height:60px;gap:7px}.logo{font-size:10px;letter-spacing:.06em;gap:5px}.logo svg{width:23px;height:23px}.nr .btn{font-size:12px;padding:10px 12px}.mb{width:38px;height:38px}.hero{padding:40px 0 8px}.tag{font-size:9px}h1{font-size:clamp(27px,7.8vw,35px)}.hero p{font-size:14px}section{padding:35px 0}.sh{margin-bottom:23px}h2{font-size:25px}.grid{grid-template-columns:1fr;gap:15px}.gc{padding:15px}.art{height:180px;padding:19px}.art b{font-size:25px}.art em{font-size:28px}.buy .btn{flex:1}.g4{grid-template-columns:1fr;gap:11px}.card{padding:18px}.pm{align-items:flex-end;padding:0}.pm-b{border-radius:24px 24px 0 0;width:100%;padding:25px 18px calc(22px + env(safe-area-inset-bottom,0px))}.entry-box{padding:23px 19px}.hero .btn{min-height:48px}}
+@media(hover:none),(prefers-reduced-motion:reduce){#water-layer{display:none}.gc:hover,.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div class="entry-gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <div class="entry-box">
+    <div class="entry-brand">STELLAR TRAMPOS</div>
+    <h2 id="entryTitle">Antes de entrar</h2>
+    <p>Informe seu nome e e-mail para continuar para a loja.</p>
+    <form class="entry-form" id="entryForm">
+      <label for="entryName">Nome<input id="entryName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Seu nome" required></label>
+      <label for="entryEmail">E-mail<input id="entryEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="voce@exemplo.com" required></label>
+      <div class="entry-error" id="entryError" role="alert"></div>
+      <button class="btn" type="submit">Entrar na loja</button>
+    </form>
+    <p class="entry-note">Os dados ficam apenas nesta sessão do navegador e não são enviados ao vendedor por este formulário.</p>
+  </div>
+</div>
+<div id="water-layer" aria-hidden="true"></div>
+<nav><div class="w">
+<a href="#topo" class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b75"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs><path d="M109 12A88 88 0 1 0 183 128A72 72 0 0 1 109 12Z" fill="url(#lg)"/><path d="M150 38Q150 66 178 66Q150 66 150 94Q150 66 122 66Q150 66 150 38Z" fill="#fff"/></svg>STELLAR TRAMPOS</a>
+<div class="links" id="lk"><a href="#loja">Cartões de crédito</a><a href="#como">Como comprar</a><a href="#faq">Dúvidas</a><a href="#termos">Termos</a></div>
+<div class="nr"><a class="btn" href="#loja">Comprar</a><button class="mb" id="mb" aria-label="Abrir menu" aria-expanded="false">☰</button></div>
+</div></nav>
+<main class="w" id="topo">
+<div class="hero"><span class="tag">✦ CARTÕES DIGITAIS</span><h1>Cartões das suas marcas favoritas <span>pagos por Pix</span></h1><p>Basic, Nubank, Black e Gold. Pague com QR Code e veja as instruções para receber atendimento pelo Discord.</p><a class="btn" href="#loja">Ver cartões</a></div>
+<section id="loja"><div class="sh"><small>LOJA</small><h2>Escolha seu <span>cartão</span></h2><p>Selecione um produto e pague por Pix.</p></div><div class="grid" id="shop"></div></section>
+<section id="como"><div class="sh"><small>COMO COMPRAR</small><h2>Compre em <span>4 passos</span></h2></div><div class="g4"><div class="card"><h3>Escolha</h3><p>Selecione o cartão desejado.</p></div><div class="card"><h3>Pague por Pix</h3><p>Escaneie o QR Code ou copie o código Pix.</p></div><div class="card"><h3>Abra um ticket</h3><p>No Discord, envie o comprovante e informe o produto.</p></div><div class="card"><h3>Receba o pedido</h3><p>A entrega é feita após a conferência do pagamento.</p></div></div></section>
+<section id="faq"><div class="sh"><small>DÚVIDAS</small><h2>Perguntas <span>frequentes</span></h2></div><div style="max-width:760px;margin:auto">
+<details><summary>Como recebo meu pedido?</summary><p>Após pagar, abra um ticket no Discord com o comprovante e o nome do produto. A entrega ocorre após a conferência do pagamento.</p></details>
+<details><summary>O pagamento é confirmado automaticamente?</summary><p>Não. Esta página gera um código Pix, mas o botão “Já paguei” não verifica o recebimento. Confira o pagamento no banco antes de liberar qualquer pedido.</p></details>
+<details><summary>Vocês são afiliados às marcas?</summary><p>Não. A Stellar Trampos é independente. As marcas citadas pertencem aos seus respectivos proprietários.</p></details></div></section>
+<section id="termos"><div class="sh"><small>TERMOS DE VENDA</small><h2>Leia antes de <span>comprar</span></h2></div><div class="card terms"><p><b>Produto:</b> confira a descrição e a região antes de comprar.</p><p><b>Pagamento:</b> via Pix; o pedido só deve ser processado após a confirmação do recebimento.</p><p><b>Entrega:</b> instruções enviadas pelo ticket no Discord.</p><p><b>Segurança:</b> nunca envie senhas ou dados completos de cartão.</p></div></section>
+</main>
+<footer>© 2026 Stellar Trampos. Revendedor independente, sem vínculo com as marcas citadas.</footer>
+<div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmt"><div class="pm-b"><button class="pm-x" id="pmx" aria-label="Fechar">✕</button>
+<div id="pm1"><small>PAGAMENTO VIA PIX</small><h3 id="pmt"></h3><div class="pm-v" id="pmv"></div><div id="qr" aria-label="QR Code Pix"></div><p class="pm-s">Abra o aplicativo do seu banco, escolha Pix e leia o QR Code ou copie o código abaixo.</p><div class="pm-k">Chave Pix<b>elison89237@gmail.com</b><span>Confira o nome do recebedor exibido pelo banco antes de confirmar.</span></div><button class="btn" id="pmc">Copiar Pix copia e cola</button><button class="btn outline" id="pmp">Já paguei</button><p class="pm-n">O botão “Já paguei” não confirma o recebimento.</p></div>
+<div id="pm2" style="display:none"><small>PRÓXIMO PASSO</small><h3>Envie os dados do pedido</h3><div class="pm-w"><b>Importante:</b> só considere a compra concluída após conferir o recebimento no banco. Envie o comprovante e o produto escolhido no ticket.</div><ol class="pm-o"><li><b>Abra o Discord</b><a class="btn" id="pmdc" href="https://discord.gg/8v7ZYPJRmK" target="_blank" rel="noopener">Abrir Discord</a></li><li><b>Envie o comprovante</b>e informe o cartão e o valor comprado.</li><li><b>Aguarde a conferência</b>do pagamento e as instruções de entrega.</li></ol><button class="btn outline" id="pmb">← Voltar ao QR Code</button></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* Configuração da loja: a chave Pix é a informada pelo proprietário.
+   Confirme no app do banco que ela está ativa e que o recebedor é o esperado. */
+const PIX={key:"elison89237@gmail.com",name:"STELLAR TRAMPOS",city:"SAO PAULO"};
+const DISCORD="https://discord.gg/8v7ZYPJRmK";
+const P=[
+{id:"basic",n:"Basic",c:["#475569","#111827"],d:"Cartão Basic digital.",v:[[35,35]]},
+{id:"nubank",n:"Nubank",c:["#6f2dbd","#3b0764"],d:"Cartão com visual roxo.",v:[[40,40]]},
+{id:"black",n:"Black",c:["#050505","#303030"],d:"Cartão Black digital.",v:[[50,50]]},
+{id:"gold",n:"Gold",c:["#7c5a10","#d6b65c"],d:"Cartão Gold digital.",v:[[120,120]]}
+];
+const money=n=>"R$ "+Number(n).toFixed(2).replace(".",",");
+const sel={};P.forEach(p=>sel[p.id]=0);
+function renderShop(){document.getElementById("shop").innerHTML=P.map(p=>{const v=p.v[sel[p.id]];return `<article class="gc"><div class="art" style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})"><small>STELLAR TRAMPOS • CARTÃO</small><b>${p.n}</b><em>${money(v[0])}</em></div><p>${p.d}</p><div class="buy"><div class="pr">${money(v[1])}<small>pagamento via Pix</small></div><button class="btn" data-buy="${p.id}">Comprar</button></div></article>`}).join("")}
+renderShop();
+document.getElementById("shop").addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(b)openPix(b.dataset.buy)});
+const tlv=(id,value)=>id+String(value.length).padStart(2,"0")+value;
+function crc16(data){let crc=0xFFFF;for(let i=0;i<data.length;i++){crc^=data.charCodeAt(i)<<8;for(let j=0;j<8;j++)crc=crc&0x8000?((crc<<1)^0x1021)&0xFFFF:(crc<<1)&0xFFFF}return crc.toString(16).toUpperCase().padStart(4,"0")}
+function makePix(amount,txid){
+ const merchant=tlv("00","br.gov.bcb.pix")+tlv("01",PIX.key);
+ const additional=tlv("05",txid.slice(0,25));
+ const body=tlv("00","01")+tlv("01","11")+tlv("26",merchant)+tlv("52","0000")+tlv("53","986")+tlv("54",Number(amount).toFixed(2))+tlv("58","BR")+tlv("59",PIX.name.slice(0,25))+tlv("60",PIX.city.slice(0,15))+tlv("62",additional)+"6304";
+ return body+crc16(body);
+}
+let pixCode="";
+function openPix(id){
+ const product=P.find(x=>x.id===id);const variant=product.v[sel[id]];
+ pixCode=makePix(variant[1],("ST"+id.toUpperCase()+String(variant[0])).slice(0,25));
+ document.getElementById("pm1").style.display="";document.getElementById("pm2").style.display="none";
+ document.getElementById("pmt").textContent="Cartão "+product.n;
+ document.getElementById("pmv").textContent=money(variant[1]);
+ document.getElementById("pmdc").href=DISCORD;
+ const q=document.getElementById("qr");q.innerHTML="";
+ if(typeof QRCode!=="undefined"){new QRCode(q,{text:pixCode,width:220,height:220,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M})}
+ else{q.textContent="Não foi possível carregar o gerador de QR Code. Use o Pix copia e cola."}
+ document.getElementById("pmc").textContent="Copiar Pix copia e cola";
+ document.getElementById("pm").classList.add("on");
+}
+const closePix=()=>document.getElementById("pm").classList.remove("on");
+document.getElementById("pmx").addEventListener("click",closePix);
+document.getElementById("pm").addEventListener("click",e=>{if(e.target.id==="pm")closePix()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePix()});
+document.getElementById("pmp").addEventListener("click",()=>{document.getElementById("pm1").style.display="none";document.getElementById("pm2").style.display=""});
+document.getElementById("pmb").addEventListener("click",()=>{document.getElementById("pm2").style.display="none";document.getElementById("pm1").style.display=""});
+document.getElementById("pmc").addEventListener("click",async()=>{const b=document.getElementById("pmc");try{await navigator.clipboard.writeText(pixCode);b.textContent="✓ Código copiado!"}catch(e){const t=document.createElement("textarea");t.value=pixCode;document.body.appendChild(t);t.select();try{document.execCommand("copy");b.textContent="✓ Código copiado!"}catch(x){b.textContent="Não foi possível copiar; selecione o código manualmente."}t.remove()}});
+(function(){const gate=document.getElementById("entryGate"),form=document.getElementById("entryForm"),name=document.getElementById("entryName"),email=document.getElementById("entryEmail"),error=document.getElementById("entryError");try{if(sessionStorage.getItem("stellarEntryComplete")==="1")gate.hidden=true}catch(e){}if(!gate.hidden){document.body.style.overflow="hidden";name.focus({preventScroll:true})}form.addEventListener("submit",e=>{e.preventDefault();if(name.value.trim().length<2){error.textContent="Digite seu nome para continuar.";name.focus();return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){error.textContent="Digite um e-mail válido.";email.focus();return}error.textContent="";try{sessionStorage.setItem("stellarEntryComplete","1")}catch(e){}gate.hidden=true;document.body.style.overflow=""})})();
+const mb=document.getElementById("mb"),lk=document.getElementById("lk");mb.addEventListener("click",()=>{const open=lk.classList.toggle("on");mb.setAttribute("aria-expanded",String(open));mb.textContent=open?"✕":"☰"});lk.addEventListener("click",e=>{if(e.target.closest("a")){lk.classList.remove("on");mb.setAttribute("aria-expanded","false");mb.textContent="☰"}});
+(function(){const layer=document.getElementById("water-layer");if(!layer||!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;let last=0;document.addEventListener("mousemove",e=>{const now=performance.now();if(now-last<65)return;last=now;const r=document.createElement("span");r.className="water-ripple";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";layer.appendChild(r);r.addEventListener("animationend",()=>r.remove(),{once:true})},{passive:true})})();
+</script>
+</body>
+</html>
